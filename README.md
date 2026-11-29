@@ -66,6 +66,7 @@ The platform helps users:
 - Find potential matching donors.
 - Notify eligible donors about relevant requests.
 - Manage donor information and blood-related records.
+- Track individual blood units, testing, and cold-chain custody.
 - Coordinate between hospitals and blood banks.
 - Communicate with other registered organizations.
 - Track request progress through the platform.
@@ -148,6 +149,38 @@ Forecast accuracy depends on the quality and quantity of historical data availab
 - Provides camp discovery and registration functionality for donors.
 - Supports camp-related notifications.
 
+### 11. Blood Unit Traceability & Lifecycle Tracking
+
+- Tracks individual blood units with unique barcodes and Donation Identification Numbers (DIN).
+- Maintains complete lifecycle states (`DONATED`, `TESTED`, `PROCESSED`, `ALLOCATED`, `DISPATCHED`, `TRANSFUSED`, `EXPIRED`, `DISCARDED`).
+- Records physical storage locations, shelf identifiers, and storage volume.
+- Provides an end-to-end audit trail and digital chain-of-custody history for every blood bag.
+
+### 12. Serological Screening & Quality Testing
+
+- Manages mandatory transfusion-transmissible infection (TTI) testing: HIV I & II, Hepatitis B (HBsAg), Hepatitis C (HCV), Syphilis (VDRL/TPHA), and Malaria.
+- Supports recording of serology (ELISA) and Nucleic Acid Testing (NAT) results.
+- Enforces safety qualification rules, quarantining non-conforming units and releasing only non-reactive units for clinical allocation.
+- Logs technician sign-offs, test dates, and test kit batch information.
+
+### 13. Dispatch & Cold-Chain Logistics
+
+- Manages outbound hospital dispatch orders and blood transport box assignments.
+- Validates temperature-controlled packaging (RBC 2°C–6°C, Platelets 20°C–24°C, FFP ≤ -18°C).
+- Tracks physical chain-of-custody through dispatch timestamps, transit conditions, vehicle details, and handler signatures.
+
+### 14. Equipment Registry & Cold-Chain Maintenance
+
+- Registers critical blood bank assets including blood bank refrigerators, ultra-low freezers, platelet incubators, and refrigerated centrifuges.
+- Tracks calibration schedules, temperature sensor compliance, and preventive maintenance records.
+- Logs breakdown incidents, repair actions, and status transitions to safeguard cold-chain integrity.
+
+### 15. Hospital Delivery Receipt & Chain-of-Custody
+
+- Enables hospital receiving teams to scan and verify incoming blood units against blood bank dispatch manifests.
+- Records temperature at delivery, box physical integrity, and visual component inspection.
+- Formally closes the transport chain-of-custody and transitions accepted units into hospital crossmatch or emergency stock.
+
 ---
 
 ## User Portals
@@ -180,22 +213,27 @@ The Requester Portal helps patients or requesters:
 The Hospital Portal provides hospital-related functionality:
 
 - Manage blood requisitions.
-- Coordinate blood requirements.
-- Manage voluntary donor registries.
-- Use the surgery blood planner.
-- Communicate with other hospitals.
-- Communicate with blood banks.
+- Coordinate blood requirements with regional blood banks.
+- Manage voluntary donor registries and OTP-based donor activations.
+- Use the surgery blood requirement planner.
+- Process delivery receipts with barcode verification and chain-of-custody confirmation.
+- Communicate with peer hospitals and partner blood banks.
 
 ### 4. Blood Bank Portal
 
-The Blood Bank Portal provides blood bank-related functionality:
+The Blood Bank Portal provides comprehensive blood bank management:
 
-- Manage blood inventory records.
-- Handle blood-related requests.
-- Manage donation camps.
-- View shortage forecasting information.
-- Plan blood donation activities.
-- Communicate with other blood banks and hospitals.
+- Manage blood inventory records and component allocations.
+- Track individual blood unit lifecycle and barcode traceability (`DONATED` to `TRANSFUSED`/`DISCARDED`).
+- Record serological screening and viral marker qualifications (HIV, HBV, HCV, Syphilis, Malaria).
+- Manage outbound cold-chain dispatch and secure hospital transport logistics.
+- Monitor equipment calibration, preventative maintenance, and cold-chain compliance.
+- Fulfill hospital blood requisitions and manage crossmatch allocations.
+- Handle blood requests and emergency fulfillment.
+- Manage voluntary blood donation camps and donor registrations.
+- View AI-assisted shortage forecasting and demand projections.
+- Plan community blood collection activities.
+- Coordinate via real-time messaging with peer blood banks and hospitals.
 
 ---
 
@@ -312,19 +350,34 @@ The database contains models related to the following areas:
 - Request documents
 - Document verification records
 
-### Inventory Management
+### Inventory & Blood Unit Traceability
 
-- Inventory records
-- Individual inventory units
-- Inventory ledger
-- Blood reservations
-- Screening-related records
+- Inventory records (`inventory`)
+- Individual inventory units with barcodes (`inventoryunits`)
+- Unit disposition and custody history (`unitdispositionhistory`)
+- Inventory ledger transactions (`inventoryledger`)
+- Blood reservations and requisition assignments (`bloodreservations`, `reservationitems`, `requisitionassignments`)
+- Clinical crossmatch records (`clinicalcrossmatches`)
 
-### Hospital Operations
+### Quality Screening & Diagnostics
 
-- Surgery plans
-- Surgery plan status history
-- Procedure blood configurations
+- Unit screening and viral marker test results (`unitscreeningrecords`)
+- Document verification and review audit trails (`documentverifications`, `documentreviewaudit`)
+
+### Equipment & Cold-Chain Management
+
+- Equipment asset registry (`equipment`)
+- Equipment categories (`equipmentcategories`)
+- Calibration records (`equipmentcalibrations`)
+- Maintenance history (`equipmentmaintenance`)
+- Breakdown and repair logs (`equipmentbreakdowns`)
+- Equipment status history (`equipmentstatushistory`)
+
+### Hospital Operations & Logistics
+
+- Surgery plans and status history (`surgeryplans`, `surgeryplanstatushistory`)
+- Procedure blood configurations (`procedurebloodconfigs`)
+- Hospital delivery receipts and coordination (`hospitalcoordination`)
 
 ### Donation Camps
 
@@ -369,10 +422,37 @@ Swastya/
 │       │   │   ├── donor/
 │       │   │   ├── requester/
 │       │   │   ├── hospital/
+│       │   │   │   ├── dashboard/
+│       │   │   │   ├── donors/
+│       │   │   │   ├── emergency-matching/
+│       │   │   │   ├── messages/
+│       │   │   │   ├── notifications/
+│       │   │   │   ├── profile/
+│       │   │   │   ├── receipt/
+│       │   │   │   ├── requests/
+│       │   │   │   ├── sms/
+│       │   │   │   └── surgeries/
 │       │   │   ├── bloodbank/
+│       │   │   │   ├── camp-planner/
+│       │   │   │   ├── camps/
+│       │   │   │   ├── dashboard/
+│       │   │   │   ├── dispatch/
+│       │   │   │   ├── equipment/
+│       │   │   │   ├── inventory/
+│       │   │   │   ├── messages/
+│       │   │   │   ├── predictor/
+│       │   │   │   ├── profile/
+│       │   │   │   ├── requests/
+│       │   │   │   ├── requisitions/
+│       │   │   │   ├── screening/
+│       │   │   │   ├── sms/
+│       │   │   │   └── traceability/
 │       │   │   ├── signin/
 │       │   │   └── signup/
 │       │   ├── components/
+│       │   │   ├── bloodbank/
+│       │   │   ├── hospital/
+│       │   │   └── ...
 │       │   └── lib/
 │       ├── public/
 │       ├── next.config.ts
@@ -639,13 +719,12 @@ Before running database-related tests:
 
 The following areas can be explored further as the platform develops:
 
-- Improved inventory availability synchronization between blood banks.
-- More reliable stock and expiry information.
-- Expanded blood unit traceability.
-- Improved forecasting using larger and more reliable historical datasets.
-- Enhanced donor and blood bank discovery.
-- Additional notification and communication channels.
-- Improved reporting and analytics for hospitals and blood banks.
+- Real-time IoT temperature sensors and RFID smart tags for automated in-transit cold chain telemetry.
+- Direct automated API integration with hospital Blood Bank Information Systems (BBIS) and Laboratory Information Systems (LIS).
+- WhatsApp Business API notifications for donors and emergency broadcast channels.
+- Advanced AI demand forecasting trained continuously on multi-regional hospital historical consumption datasets.
+- Automated donor geolocation routing and mobile blood drive logistics optimization.
+- Integration with national blood transfusion registries and centralized e-RaktKosh data exchanges.
 
 These improvements can help Swastya evolve into a more comprehensive blood coordination platform.
 
