@@ -204,6 +204,13 @@ export function HospitalTopNav({
   // Secondary navigation links organized in "More" dropdown
   const secondaryNavLinks = [
     {
+      href: "/hospital/receipt",
+      label: "Delivery Receipt",
+      icon: Truck,
+      desc: "Log blood unit delivery receipts and physical chain-of-custody",
+      active: pathname.startsWith("/hospital/receipt"),
+    },
+    {
       href: "/hospital/donors",
       label: "Donor Registry",
       icon: Users,
