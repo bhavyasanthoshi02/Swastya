@@ -200,16 +200,17 @@ export function BloodBankTopNav({
       icon: Droplets,
       active: pathname.startsWith("/bloodbank/inventory"),
     },
+  ];
+
+  // Group 1: Clinical Processing, Traceability, Requisitions & Logistics Operations
+  const operationLinks = [
     {
       href: "/bloodbank/requisitions",
       label: "Requisitions",
+      desc: "Hospital blood orders, crossmatch allocations & fulfillment",
       icon: ClipboardList,
       active: pathname.startsWith("/bloodbank/requisitions"),
     },
-  ];
-
-  // Group 1: Clinical Processing, Traceability & Logistics Operations
-  const operationLinks = [
     {
       href: "/bloodbank/traceability",
       label: "Unit Traceability",
@@ -231,6 +232,13 @@ export function BloodBankTopNav({
       icon: Truck,
       active: pathname.startsWith("/bloodbank/dispatch"),
     },
+    {
+      href: "/bloodbank/equipment",
+      label: "Equipment & Cold Chain",
+      desc: "Asset registry, maintenance records & calibration compliance",
+      icon: Wrench,
+      active: pathname.startsWith("/bloodbank/equipment"),
+    },
   ];
 
   // Group 2: Outreach, Assets & Regional Intelligence
@@ -243,13 +251,6 @@ export function BloodBankTopNav({
       active: pathname.startsWith("/bloodbank/predictor"),
     },
     {
-      href: "/bloodbank/camps",
-      label: "Blood Donation Camps",
-      desc: "Community drives, schedule dates & voluntary donor registration",
-      icon: Tent,
-      active: pathname.startsWith("/bloodbank/camps"),
-    },
-    {
       href: "/bloodbank/camp-planner",
       label: "Smart Camp Planner",
       desc: "AI-driven location & date recommendations for blood drives",
@@ -257,11 +258,11 @@ export function BloodBankTopNav({
       active: pathname.startsWith("/bloodbank/camp-planner"),
     },
     {
-      href: "/bloodbank/equipment",
-      label: "Equipment & Cold Chain",
-      desc: "Asset registry, maintenance records & calibration compliance",
-      icon: Wrench,
-      active: pathname.startsWith("/bloodbank/equipment"),
+      href: "/bloodbank/camps",
+      label: "Blood Donation Camps",
+      desc: "Community drives, schedule dates & voluntary donor registration",
+      icon: Tent,
+      active: pathname.startsWith("/bloodbank/camps"),
     },
   ];
 
@@ -305,28 +306,28 @@ export function BloodBankTopNav({
 
   return (
     <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#F3E9D1] transition-all">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 lg:gap-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 lg:gap-4">
         {/* Left: Brand Logo & Navigation */}
-        <div className="flex items-center gap-4 lg:gap-7 min-w-0">
+        <div className="flex items-center gap-3 xl:gap-5 min-w-0">
           <Link
             href="/bloodbank/dashboard"
             className="flex items-center gap-2 group focus:outline-none shrink-0"
             aria-label="Swastya Blood Bank Portal Home"
           >
             <Logo showText={false} />
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
               <span className="font-serif text-xl font-bold tracking-tight text-[#053845]">
                 Swastya
               </span>
-              <span className="text-[10px] tracking-wider uppercase font-semibold text-[#317786] bg-[#FAF6EE] border border-[#F3E9D1] px-2 py-0.5 rounded-full hidden sm:inline-block whitespace-nowrap">
-                Blood Bank Portal
+              <span className="text-[10px] tracking-wider uppercase font-semibold text-[#317786] bg-[#FAF6EE] border border-[#F3E9D1] px-2 py-0.5 rounded-full hidden xl:inline-block whitespace-nowrap">
+                Blood Bank
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation Links (Grouped & Spacious) */}
           <nav
-            className="hidden md:flex items-center gap-1 lg:gap-1.5"
+            className="hidden md:flex items-center gap-0.5 lg:gap-1"
             aria-label="Blood Bank Primary Navigation"
           >
             {/* 1. Core Workflow Links */}
@@ -336,7 +337,7 @@ export function BloodBankTopNav({
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${link.active
+                  className={`inline-flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${link.active
                     ? "text-[#053845] bg-[#FAF6EE] border border-[#F3E9D1] shadow-2xs font-bold"
                     : "text-slate-600 hover:text-[#053845] hover:bg-[#FAF6EE]/70"
                     }`}
@@ -358,7 +359,7 @@ export function BloodBankTopNav({
                   setIsProfileOpen(false);
                   setIsNotificationsOpen(false);
                 }}
-                className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${isOperationsActive || isOperationsOpen
+                className={`inline-flex items-center gap-1 px-2.5 lg:px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${isOperationsActive || isOperationsOpen
                   ? "text-[#053845] bg-[#FAF6EE] border border-[#F3E9D1] shadow-2xs font-bold"
                   : "text-slate-600 hover:text-[#053845] hover:bg-[#FAF6EE]/70"
                   }`}
@@ -374,10 +375,10 @@ export function BloodBankTopNav({
               </button>
 
               {isOperationsOpen && (
-                <div className="absolute left-0 mt-2 w-84 rounded-2xl bg-white border border-[#F3E9D1] shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 duration-150">
+                <div className="absolute left-0 mt-2 w-88 rounded-2xl bg-white border border-[#F3E9D1] shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 duration-150">
                   <div className="px-3 py-2 border-b border-[#F3E9D1]/50 mb-1">
                     <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400">
-                      Traceability & Clinical Logistics
+                      Clinical Operations & Logistics
                     </span>
                   </div>
                   <div className="space-y-1">
@@ -418,10 +419,12 @@ export function BloodBankTopNav({
                 type="button"
                 onClick={() => {
                   setIsAssetsOpen(!isAssetsOpen);
+                  setIsOperationsOpen(false);
+                  setIsChatOpen(false);
                   setIsProfileOpen(false);
                   setIsNotificationsOpen(false);
                 }}
-                className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${isAssetsActive || isAssetsOpen
+                className={`inline-flex items-center gap-1 px-2.5 lg:px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${isAssetsActive || isAssetsOpen
                   ? "text-[#053845] bg-[#FAF6EE] border border-[#F3E9D1] shadow-2xs font-bold"
                   : "text-slate-600 hover:text-[#053845] hover:bg-[#FAF6EE]/70"
                   }`}
@@ -475,17 +478,18 @@ export function BloodBankTopNav({
               )}
             </div>
 
-            {/* 3. Chat Dropdown Menu (Blood Bank & Hospital Direct Messaging) */}
+            {/* 4. Chat Dropdown Menu (Blood Bank & Hospital Direct Messaging) */}
             <div className="relative" ref={chatRef}>
               <button
                 type="button"
                 onClick={() => {
                   setIsChatOpen(!isChatOpen);
+                  setIsOperationsOpen(false);
                   setIsAssetsOpen(false);
                   setIsProfileOpen(false);
                   setIsNotificationsOpen(false);
                 }}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${isChatActive || isChatOpen
+                className={`inline-flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${isChatActive || isChatOpen
                   ? "text-[#053845] bg-[#FAF6EE] border border-[#F3E9D1] shadow-2xs font-bold"
                   : "text-slate-600 hover:text-[#053845] hover:bg-[#FAF6EE]/70"
                   }`}
@@ -501,7 +505,7 @@ export function BloodBankTopNav({
               </button>
 
               {isChatOpen && (
-                <div className="absolute left-0 mt-2 w-80 rounded-2xl bg-white border border-[#F3E9D1] shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 duration-150">
+                <div className="absolute right-0 lg:left-0 mt-2 w-80 rounded-2xl bg-white border border-[#F3E9D1] shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 duration-150">
                   <div className="px-3 py-2 border-b border-[#F3E9D1]/50 mb-1">
                     <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400">
                       In-App Peer & Hospital Messaging
@@ -542,7 +546,7 @@ export function BloodBankTopNav({
         </div>
 
         {/* Right Section: Notifications & Profile Dropdown */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0 ml-auto pl-2">
           {/* Notifications Dropdown */}
           <div className="relative" ref={notificationsRef}>
             <button
